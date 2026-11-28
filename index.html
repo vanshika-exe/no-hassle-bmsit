@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>No-Hassle BMSIT Mobile — 1-Tap Login Generator</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      padding: 24px 16px;
+      background: radial-gradient(circle at top right, #1e1b4b, #090d16 70%);
+      color: #f8fafc;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    }
+    h1 {
+      font-size: 20px;
+      font-weight: 700;
+      background: linear-gradient(90deg, #38bdf8, #a855f7);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 4px;
+    }
+    .sub {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-bottom: 18px;
+      line-height: 1.4;
+    }
+    label {
+      display: block;
+      font-size: 11px;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 5px;
+    }
+    input {
+      width: 100%;
+      margin-bottom: 12px;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: #0f172a;
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+    }
+    input:focus { border-color: #38bdf8; }
+    .row { display: flex; gap: 8px; }
+    .lock-box {
+      background: rgba(56, 189, 248, 0.05);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+    .lock-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .lock-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: #38bdf8;
+    }
+    .optional-tag {
+      font-size: 10px;
+      background: rgba(56, 189, 248, 0.15);
+      color: #7dd3fc;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    .lock-desc {
+      font-size: 11px;
+      color: #94a3b8;
+      margin-bottom: 8px;
+      line-height: 1.35;
+    }
+    .lock-box input { margin-bottom: 0; }
+    button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #6366f1 0%, #3b82f6 50%, #06b6d4 100%);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+    .result-box {
+      display: none;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    textarea {
+      width: 100%;
+      height: 76px;
+      background: #020617;
+      color: #38bdf8;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 8px;
+      font-size: 11px;
+      font-family: monospace;
+      resize: none;
+      margin-bottom: 10px;
+    }
+    .copy-btn {
+      background: #10b981;
+      margin-bottom: 14px;
+    }
+    .steps {
+      font-size: 12px;
+      color: #cbd5e1;
+      line-height: 1.6;
+      background: rgba(255, 255, 255, 0.03);
+      padding: 12px;
+      border-radius: 10px;
+    }
+    .steps strong { color: #38bdf8; }
+    .privacy {
+      margin-top: 14px;
+      font-size: 11px;
+      color: #64748b;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>No-Hassle BMSIT Mobile</h1>
+    <p class="sub">Generate a personal 1-tap login bookmark for Chrome, Brave, or Safari on your phone.</p>
+
+    <label>University Seat Number (USN)</label>
+    <input id="usn" placeholder="e.g., 1BY25CS154" />
+
+    <label>Date of Birth</label>
+    <div class="row">
+      <input id="dd" placeholder="DD" maxlength="2" inputmode="numeric" />
+      <input id="mm" placeholder="MM" maxlength="2" inputmode="numeric" />
+      <input id="yyyy" placeholder="YYYY" maxlength="4" inputmode="numeric" />
+    </div>
+
+    <label>ID Card Number</label>
+    <input id="idCard" type="password" placeholder="Enter ID Card Number" />
+
+    <div class="lock-box">
+      <div class="lock-header">
+        <span class="lock-title">🔒 Privacy Lock (PIN / Password)</span>
+        <span class="optional-tag">OPTIONAL</span>
+      </div>
+      <p class="lock-desc">Want extra privacy so nobody else using your phone can open your portal? Set a custom password/PIN below, or leave blank for instant 1-tap entry.</p>
+      <input id="pin" type="password" placeholder="Create optional PIN or Password" />
+    </div>
+
+    <button onclick="generateBookmarklet()">Generate 1-Tap Bookmark &rarr;</button>
+
+    <div class="result-box" id="resultBox">
+      <label>Your Personal Bookmark Code</label>
+      <textarea id="codeOut" readonly></textarea>
+      <button class="copy-btn" id="copyBtn" onclick="copyCode()">Copy Bookmark Code</button>
+
+      <div class="steps">
+        <strong>How to set up on Phone (Once):</strong><br/>
+        1. Tap <strong>Copy Bookmark Code</strong> above.<br/>
+        2. Bookmark <em>this</em> page in Chrome / Brave / Safari.<br/>
+        3. Open <strong>Bookmarks</strong> &rarr; tap <strong>Edit</strong> on that bookmark.<br/>
+        4. Rename it to <strong>BMSIT Login</strong>, replace the URL with the copied code, and tap <strong>Save</strong>.<br/><br/>
+        <strong>Daily Use:</strong> Open <em>student.bmsit.ac.in/parents/</em>, tap your address bar, type <strong>BMSIT Login</strong>, and tap the star bookmark!
+      </div>
+    </div>
+
+    <div class="privacy">100% client-side. Your details never leave your phone.</div>
+  </div>
+
+  <script>
+    function xorEncrypt(text, key) {
+      let out = [];
+      for (let i = 0; i < text.length; i++) {
+        out.push(text.charCodeAt(i) ^ key.charCodeAt(i % key.length));
+      }
+      return btoa(JSON.stringify(out));
+    }
+
+    function generateBookmarklet() {
+      const usn = document.getElementById("usn").value.trim().toUpperCase();
+      const dd = document.getElementById("dd").value.trim();
+      const mm = document.getElementById("mm").value.trim();
+      const yyyy = document.getElementById("yyyy").value.trim();
+      const idCard = document.getElementById("idCard").value.trim();
+      const pin = document.getElementById("pin").value.trim();
+
+      if (!usn || !dd || !mm || !yyyy || !idCard) {
+        alert("Please fill in your USN, Date of Birth, and ID Card Number.");
+        return;
+      }
+
+      const payloadObj = { u: usn, d: dd, m: mm, y: yyyy, i: idCard };
+      const payloadStr = JSON.stringify(payloadObj);
+
+      const coreLoginLogic = `const sel=(el,v)=>{if(!el)return;const t=v.replace(/^0+/,'');for(const o of el.options){if(o.value.trim().replace(/^0+/,'')===t||o.text.trim().replace(/^0+/,'')===t){el.value=o.value;el.dispatchEvent(new Event('change',{bubbles:true}));return;}}};const otp=document.querySelector('input[name="enteredotp"]');if(otp){otp.value=c.i;otp.dispatchEvent(new Event('input',{bubbles:true}));setTimeout(()=>{const b=document.querySelector('input[type="submit"],button[type="submit"]');if(b)b.click();},500);return;}const u=document.querySelector('input[name="username"]');if(u){u.value=c.u;u.dispatchEvent(new Event('input',{bubbles:true}));sel(document.querySelector('select[name="dd"]'),c.d);sel(document.querySelector('select[name="mm"]'),c.m);sel(document.querySelector('select[name="yyyy"]'),c.y);setTimeout(()=>{const b=document.querySelector('input[type="submit"],button[type="submit"]');if(b)b.click();},600);}`;
+
+      let rawJs = "";
+      if (pin) {
+        const encrypted = xorEncrypt(payloadStr, pin);
+        rawJs = `(function(){const k=sessionStorage.getItem('_bmsit_k')||prompt('Enter your BMSIT Privacy Password:');if(!k)return;try{const arr=JSON.parse(atob('${encrypted}'));let dec='';for(let i=0;i<arr.length;i++)dec+=String.fromCharCode(arr[i]^k.charCodeAt(i%k.length));const c=JSON.parse(dec);if(!c.u||!c.i)throw 0;sessionStorage.setItem('_bmsit_k',k);${coreLoginLogic}}catch(e){sessionStorage.removeItem('_bmsit_k');alert('Incorrect password!');}})();`;
+      } else {
+        rawJs = `(function(){const c=${payloadStr};${coreLoginLogic}})();`;
+      }
+
+      document.getElementById("codeOut").value = "javascript:" + encodeURIComponent(rawJs);
+      document.getElementById("resultBox").style.display = "block";
+    }
+
+    function copyCode() {
+      const box = document.getElementById("codeOut");
+      box.select();
+      navigator.clipboard.writeText(box.value);
+      const btn = document.getElementById("copyBtn");
+      btn.textContent = "Copied! Now Edit Any Bookmark";
+      setTimeout(() => { btn.textContent = "Copy Bookmark Code"; }, 2500);
+    }
+  </script>
+</body>
+</html>
